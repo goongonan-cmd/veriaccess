@@ -47,9 +47,36 @@
                         <div class="stat-label">مستخدم نشط</div>
                     </div>
                 </div>
-                <div class="quick-actions">
-                    <button class="action-btn"><span>🔑</span> إدارة المستخدمين</button>
-                    <button class="action-btn"><span>📊</span> عرض التقارير</button>
+                <h3 class="section-title">وحدات الإدارة</h3>
+                <div class="modules-grid">
+                    <div class="module-card veridoor" id="go-to-doors" role="button" tabindex="0">
+                        <div class="module-icon">🚪</div>
+                        <div class="module-info">
+                            <h4>إدارة الأبواب</h4>
+                            <p>VeriDoor</p>
+                        </div>
+                    </div>
+                    <div class="module-card veriwork" id="go-to-work" role="button" tabindex="0">
+                        <div class="module-icon">🏢</div>
+                        <div class="module-info">
+                            <h4>مكان العمل</h4>
+                            <p>VeriWork</p>
+                        </div>
+                    </div>
+                    <div class="module-card verigate" id="go-to-gate" role="button" tabindex="0">
+                        <div class="module-icon">🎉</div>
+                        <div class="module-info">
+                            <h4>إدارة الفعاليات</h4>
+                            <p>VeriGate</p>
+                        </div>
+                    </div>
+                    <div class="module-card verirent" id="go-to-rent" role="button" tabindex="0">
+                        <div class="module-icon">💰</div>
+                        <div class="module-info">
+                            <h4>إدارة الإيجارات</h4>
+                            <p>VeriRent</p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -80,9 +107,9 @@
             <!-- Profile Section -->
             <section id="profile" class="content-section">
                 <div class="profile-card">
-                    <div class="profile-avatar">م</div>
-                    <h3 class="profile-name">مدير النظام</h3>
-                    <p class="profile-email">admin@veriaccess.com</p>
+                    <div class="profile-avatar" id="profile-avatar">م</div>
+                    <h3 class="profile-name" id="profile-name">...</h3>
+                    <p class="profile-email" id="profile-email">...</p>
                     <div class="profile-stats">
                         <div class="profile-stat">
                             <div class="profile-stat-number">5</div>
@@ -93,21 +120,22 @@
                             <div class="profile-stat-label">سجلات اليوم</div>
                         </div>
                     </div>
+                    <button id="show-my-qr-btn" class="action-btn" style="width: 100%; margin-top: 20px; background: var(--secondary); color: white; border-color: var(--secondary);">عرض الرمز الخاص بي</button>
                 </div>
                 <div class="settings-menu">
-                    <div class="setting-item">
+                    <div id="account-settings-btn" class="setting-item">
                         <div class="setting-icon">⚙️</div>
                         <span>إعدادات الحساب</span>
                     </div>
-                    <div class="setting-item">
+                    <div id="notifications-settings-btn" class="setting-item">
                         <div class="setting-icon">🔔</div>
                         <span>الإشعارات</span>
                     </div>
-                    <div class="setting-item">
+                    <div id="security-settings-btn" class="setting-item">
                         <div class="setting-icon">🔒</div>
                         <span>الأمان والخصوصية</span>
                     </div>
-                    <div class="setting-item" style="color: var(--danger);">
+                    <div id="logout-btn" class="setting-item" style="color: var(--danger);">
                         <div class="setting-icon" style="color: var(--danger);">🚪</div>
                         <span>تسجيل الخروج</span>
                     </div>
@@ -149,9 +177,103 @@
                         <label for="door-location" class="form-label">الموقع</label>
                         <input type="text" id="door-location" class="form-input" required>
                     </div>
-                    <button type="submit" class="add-door-btn" style="width: 100%;">
+                    <div class="form-group">
+                        <label for="add-door-type" class="form-label">نوع الباب</label>
+                        <select id="add-door-type" class="form-input" required>
+                            <option value="فردي" selected>فردي (مدار من قبل مسؤول واحد)</option>
+                            <option value="مجمع">مجمع (مدار من قبل عدة مستخدمين)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="add-door-managers-container" style="display: none;">
+                        <label class="form-label">مديرو الباب</label>
+                        <div class="managers-list" id="add-door-managers-list">
+                            <!-- Manager checkboxes will be injected here -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-door-access-level" class="form-label">مستوى الوصول</label>
+                        <select id="add-door-access-level" class="form-input" required>
+                            <option value="عام">عام</option>
+                            <option value="مقيد">مقيد</option>
+                            <option value="للموظفين فقط">للموظفين فقط</option>
+                            <option value="إداري">إداري</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الإحداثيات الجغرافية (اختياري)</label>
+                        <div class="coords-group">
+                            <input type="number" step="any" id="add-door-lat" class="form-input" placeholder="خط العرض">
+                            <input type="number" step="any" id="add-door-lng" class="form-input" placeholder="خط الطول">
+                            <button type="button" id="add-door-get-location-btn" class="action-icon" aria-label="جلب الموقع الحالي">📍</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="action-btn" style="width: 100%; background: var(--primary); color: white;">
                         <span>إضافة</span>
                     </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Edit Door Modal -->
+        <div id="edit-door-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-door-title">
+            <div class="modal-content">
+                <button class="modal-close" id="edit-door-modal-close" aria-label="Close">&times;</button>
+                <h2 id="edit-door-title">تعديل الباب</h2>
+                <form id="edit-door-form">
+                    <input type="hidden" id="edit-door-id">
+                    <div class="form-group">
+                        <label for="edit-door-name" class="form-label">اسم الباب</label>
+                        <input type="text" id="edit-door-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-door-location" class="form-label">الموقع</label>
+                        <input type="text" id="edit-door-location" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-door-type" class="form-label">نوع الباب</label>
+                        <select id="edit-door-type" class="form-input" required>
+                            <option value="فردي">فردي (مدار من قبل مسؤول واحد)</option>
+                            <option value="مجمع">مجمع (مدار من قبل عدة مستخدمين)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="edit-door-managers-container" style="display: none;">
+                        <label class="form-label">مديرو الباب</label>
+                        <div class="managers-list" id="edit-door-managers-list">
+                            <!-- Manager checkboxes will be injected here -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-door-status" class="form-label">حالة الباب</label>
+                        <select id="edit-door-status" class="form-input" required>
+                            <option value="مغلق وآمن">مغلق وآمن</option>
+                            <option value="مفتوح">مفتوح</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-door-access-level" class="form-label">مستوى الوصول</label>
+                        <select id="edit-door-access-level" class="form-input" required>
+                            <option value="عام">عام</option>
+                            <option value="مقيد">مقيد</option>
+                            <option value="للموظفين فقط">للموظفين فقط</option>
+                            <option value="إداري">إداري</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الإحداثيات الجغرافية (اختياري)</label>
+                        <div class="coords-group">
+                            <input type="number" step="any" id="edit-door-lat" class="form-input" placeholder="خط العرض">
+                            <input type="number" step="any" id="edit-door-lng" class="form-input" placeholder="خط الطول">
+                            <button type="button" id="edit-door-get-location-btn" class="action-icon" aria-label="جلب الموقع الحالي">📍</button>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                         <button type="submit" class="action-btn" style="background: var(--primary); color: white;">
+                            <span>حفظ التغييرات</span>
+                        </button>
+                        <button type="button" id="delete-door-btn" class="action-btn btn-danger">
+                            <span>حذف الباب</span>
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -165,6 +287,12 @@
                 <p>شارك هذا الرمز للوصول المؤقت.</p>
             </div>
         </div>
+
+        <!-- Fullscreen Call UI -->
+        <div id="call-screen" class="call-screen">
+            <!-- Call UI will be injected here by JavaScript -->
+        </div>
+
 
         <!-- Notification -->
         <div id="notification" class="notification" role="alert"></div>
