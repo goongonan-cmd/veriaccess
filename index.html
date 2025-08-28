@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriAccess - منصة إدارة الوصول الذكية</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🔐</div>
+                <div>
+                    <h1>VeriAccess</h1>
+                    <div style="font-size: 14px; opacity: 0.9;">منصة الوصول الذكية</div>
+                </div>
+            </div>
+            <div class="user-status">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>متصل</span>
+                </div>
+                <div class="notifications">
+                    <span>🔔</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="welcome-card">
+                    <h2>مرحباً بك، مدير النظام!</h2>
+                    <p>نظرة سريعة على نظامك اليوم.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-doors-stat">0</div>
+                        <div class="stat-label">إجمالي الأبواب</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">142</div>
+                        <div class="stat-label">مستخدم نشط</div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-btn"><span>🔑</span> إدارة المستخدمين</button>
+                    <button class="action-btn"><span>📊</span> عرض التقارير</button>
+                </div>
+            </section>
+
+            <!-- Doors Section -->
+            <section id="doors" class="content-section">
+                <div class="doors-header">
+                    <h2>قائمة الأبواب</h2>
+                    <button class="add-door-btn" id="add-door-btn-main"><span>➕</span> إضافة باب</button>
+                </div>
+                <div id="doors-list">
+                    <!-- Door cards will be injected here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Scanner Section -->
+            <section id="scanner" class="content-section">
+                <div class="scanner-container">
+                    <h3>مسح رمز QR للوصول</h3>
+                    <div class="camera-preview-wrapper">
+                         <video id="camera-preview" style="display: none;"></video>
+                         <div class="scan-overlay"></div>
+                    </div>
+                    <button class="scan-btn" id="scan-btn">بدء المسح</button>
+                    <p id="scan-result">لم يتم مسح أي رمز بعد.</p>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="profile-card">
+                    <div class="profile-avatar">م</div>
+                    <h3 class="profile-name">مدير النظام</h3>
+                    <p class="profile-email">admin@veriaccess.com</p>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="profile-stat-number">5</div>
+                            <div class="profile-stat-label">مجموعات الوصول</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-number">28</div>
+                            <div class="profile-stat-label">سجلات اليوم</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-menu">
+                    <div class="setting-item">
+                        <div class="setting-icon">⚙️</div>
+                        <span>إعدادات الحساب</span>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-icon">🔔</div>
+                        <span>الإشعارات</span>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-icon">🔒</div>
+                        <span>الأمان والخصوصية</span>
+                    </div>
+                    <div class="setting-item" style="color: var(--danger);">
+                        <div class="setting-icon" style="color: var(--danger);">🚪</div>
+                        <span>تسجيل الخروج</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="bottom-nav-item active" data-target="dashboard" role="tab" aria-selected="true" aria-controls="dashboard">
+                <div class="bottom-nav-icon">🏠</div>
+                <span>الرئيسية</span>
+            </div>
+            <div class="bottom-nav-item" data-target="doors" role="tab" aria-selected="false" aria-controls="doors">
+                <div class="bottom-nav-icon">🚪</div>
+                <span>الأبواب</span>
+            </div>
+            <div class="bottom-nav-item" data-target="scanner" role="tab" aria-selected="false" aria-controls="scanner">
+                <div class="bottom-nav-icon">📷</div>
+                <span>مسح</span>
+            </div>
+            <div class="bottom-nav-item" data-target="profile" role="tab" aria-selected="false" aria-controls="profile">
+                <div class="bottom-nav-icon">👤</div>
+                <span>الملف الشخصي</span>
+            </div>
+        </nav>
+
+        <!-- Add Door Modal -->
+        <div id="add-door-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="add-door-title">
+            <div class="modal-content">
+                <button class="modal-close" id="add-door-modal-close" aria-label="Close">&times;</button>
+                <h2 id="add-door-title">إضافة باب جديد</h2>
+                <form id="add-door-form">
+                    <div class="form-group">
+                        <label for="door-name" class="form-label">اسم الباب</label>
+                        <input type="text" id="door-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="door-location" class="form-label">الموقع</label>
+                        <input type="text" id="door-location" class="form-input" required>
+                    </div>
+                    <button type="submit" class="add-door-btn" style="width: 100%;">
+                        <span>إضافة</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- QR Code Modal -->
+        <div id="qr-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+            <div class="modal-content">
+                <button class="modal-close" id="qr-modal-close" aria-label="Close">&times;</button>
+                <h2 id="qr-modal-title">رمز QR</h2>
+                <div class="qr-code" id="qr-code-container"></div>
+                <p>شارك هذا الرمز للوصول المؤقت.</p>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification" role="alert"></div>
+
+    </div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
