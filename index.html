@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VeriAccess - منصة إدارة الوصول الذكية</title>
+    <title data-translate-key="app_title">VeriAccess - منصة إدارة الوصول الذكية</title>
     <link rel="stylesheet" href="index.css">
     <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
 </head>
@@ -15,13 +15,13 @@
                 <div class="logo-icon">🔐</div>
                 <div>
                     <h1>VeriAccess</h1>
-                    <div style="font-size: 14px; opacity: 0.9;">منصة الوصول الذكية</div>
+                    <div style="font-size: 14px; opacity: 0.9;" data-translate-key="app_subtitle">منصة الوصول الذكية</div>
                 </div>
             </div>
             <div class="user-status">
                 <div class="status-indicator">
                     <span class="status-dot"></span>
-                    <span>متصل</span>
+                    <span data-translate-key="status_connected">متصل</span>
                 </div>
                 <div class="notifications">
                     <span>🔔</span>
@@ -34,46 +34,46 @@
             <!-- Dashboard Section -->
             <section id="dashboard" class="content-section active">
                 <div class="welcome-card">
-                    <h2>مرحباً بك، مدير النظام!</h2>
-                    <p>نظرة سريعة على نظامك اليوم.</p>
+                    <h2 data-translate-key="welcome_message">مرحباً بك، مدير النظام!</h2>
+                    <p data-translate-key="welcome_submessage">نظرة سريعة على نظامك اليوم.</p>
                 </div>
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-number" id="total-doors-stat">0</div>
-                        <div class="stat-label">إجمالي الأبواب</div>
+                        <div class="stat-label" data-translate-key="stat_total_doors">إجمالي الأبواب</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">142</div>
-                        <div class="stat-label">مستخدم نشط</div>
+                        <div class="stat-number" id="active-users-stat">0</div>
+                        <div class="stat-label" data-translate-key="stat_active_users">مستخدم نشط</div>
                     </div>
                 </div>
-                <h3 class="section-title">وحدات الإدارة</h3>
+                <h3 class="section-title" data-translate-key="dashboard_modules_title">وحدات الإدارة</h3>
                 <div class="modules-grid">
                     <div class="module-card veridoor" id="go-to-doors" role="button" tabindex="0">
                         <div class="module-icon">🚪</div>
                         <div class="module-info">
-                            <h4>إدارة الأبواب</h4>
+                            <h4 data-translate-key="module_door_management">إدارة الأبواب</h4>
                             <p>VeriDoor</p>
                         </div>
                     </div>
                     <div class="module-card veriwork" id="go-to-work" role="button" tabindex="0">
                         <div class="module-icon">🏢</div>
                         <div class="module-info">
-                            <h4>مكان العمل</h4>
+                            <h4 data-translate-key="module_workplace">مكان العمل</h4>
                             <p>VeriWork</p>
                         </div>
                     </div>
                     <div class="module-card verigate" id="go-to-gate" role="button" tabindex="0">
                         <div class="module-icon">🎉</div>
                         <div class="module-info">
-                            <h4>إدارة الفعاليات</h4>
+                            <h4 data-translate-key="module_event_management">إدارة الفعاليات</h4>
                             <p>VeriGate</p>
                         </div>
                     </div>
                     <div class="module-card verirent" id="go-to-rent" role="button" tabindex="0">
                         <div class="module-icon">💰</div>
                         <div class="module-info">
-                            <h4>إدارة الإيجارات</h4>
+                            <h4 data-translate-key="module_rent_management">إدارة الإيجارات</h4>
                             <p>VeriRent</p>
                         </div>
                     </div>
@@ -83,8 +83,11 @@
             <!-- Doors Section -->
             <section id="doors" class="content-section">
                 <div class="doors-header">
-                    <h2>قائمة الأبواب</h2>
-                    <button class="add-door-btn" id="add-door-btn-main"><span>➕</span> إضافة باب</button>
+                    <h2 data-translate-key="doors_list_title">قائمة الأبواب</h2>
+                    <button class="add-door-btn" id="add-door-btn-main"><span>➕</span> <span data-translate-key="btn_add_door">إضافة باب</span></button>
+                </div>
+                <div class="search-bar-container">
+                    <input type="text" id="search-doors" class="form-input" data-translate-key="placeholder_search_doors" placeholder="ابحث عن باب بالاسم أو الموقع...">
                 </div>
                 <div id="doors-list">
                     <!-- Door cards will be injected here by JavaScript -->
@@ -94,50 +97,87 @@
             <!-- Scanner Section -->
             <section id="scanner" class="content-section">
                 <div class="scanner-container">
-                    <h3>مسح رمز QR للوصول</h3>
+                    <h3 data-translate-key="scanner_title">مسح رمز QR للوصول</h3>
                     <div class="camera-preview-wrapper">
                          <video id="camera-preview" style="display: none;"></video>
                          <div class="scan-overlay"></div>
                     </div>
-                    <button class="scan-btn" id="scan-btn">بدء المسح</button>
-                    <p id="scan-result">لم يتم مسح أي رمز بعد.</p>
+                    <button class="scan-btn" id="scan-btn" data-translate-key="btn_start_scan">بدء المسح</button>
+                    <p id="scan-result" data-translate-key="scanner_initial_status">لم يتم مسح أي رمز بعد.</p>
                 </div>
             </section>
 
-            <!-- Profile Section -->
-            <section id="profile" class="content-section">
-                <div class="profile-card">
-                    <div class="profile-avatar" id="profile-avatar">م</div>
-                    <h3 class="profile-name" id="profile-name">...</h3>
-                    <p class="profile-email" id="profile-email">...</p>
-                    <div class="profile-stats">
-                        <div class="profile-stat">
-                            <div class="profile-stat-number">5</div>
-                            <div class="profile-stat-label">مجموعات الوصول</div>
-                        </div>
-                        <div class="profile-stat">
-                            <div class="profile-stat-number">28</div>
-                            <div class="profile-stat-label">سجلات اليوم</div>
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <h2 data-translate-key="settings_title">الإعدادات</h2>
+                
+                <!-- Account Info -->
+                <div class="settings-card">
+                    <h3 class="section-title" data-translate-key="settings_account_info">معلومات الحساب</h3>
+                    <div class="profile-info-container">
+                        <div class="profile-avatar" id="settings-avatar">م</div>
+                        <div class="profile-details">
+                             <div class="form-group">
+                                <label for="settings-name" class="form-label" data-translate-key="form_label_name">الاسم</label>
+                                <input type="text" id="settings-name" class="form-input" readonly>
+                            </div>
+                             <div class="form-group">
+                                <label for="settings-email" class="form-label" data-translate-key="form_label_email">البريد الإلكتروني</label>
+                                <input type="email" id="settings-email" class="form-input" readonly>
+                            </div>
                         </div>
                     </div>
-                    <button id="show-my-qr-btn" class="action-btn" style="width: 100%; margin-top: 20px; background: var(--secondary); color: white; border-color: var(--secondary);">عرض الرمز الخاص بي</button>
+                    <button id="edit-profile-btn" class="action-btn" style="width: 100%;"><span data-translate-key="btn_edit">تعديل</span></button>
                 </div>
-                <div class="settings-menu">
-                    <div id="account-settings-btn" class="setting-item">
-                        <div class="setting-icon">⚙️</div>
-                        <span>إعدادات الحساب</span>
+                
+                <!-- Appearance -->
+                <div class="settings-card">
+                    <h3 class="section-title" data-translate-key="settings_appearance">المظهر</h3>
+                    <div class="choice-group" id="theme-choice">
+                        <label>
+                            <input type="radio" name="theme" value="light">
+                            <span class="choice-label"><span class="choice-icon">☀️</span><span data-translate-key="theme_light">فاتح</span></span>
+                        </label>
+                        <label>
+                            <input type="radio" name="theme" value="dark">
+                            <span class="choice-label"><span class="choice-icon">🌙</span><span data-translate-key="theme_dark">داكن</span></span>
+                        </label>
+                        <label>
+                            <input type="radio" name="theme" value="system">
+                            <span class="choice-label"><span class="choice-icon">💻</span><span data-translate-key="theme_system">تلقائي</span></span>
+                        </label>
                     </div>
-                    <div id="notifications-settings-btn" class="setting-item">
-                        <div class="setting-icon">🔔</div>
-                        <span>الإشعارات</span>
+                </div>
+
+                <!-- Language -->
+                <div class="settings-card">
+                    <h3 class="section-title" data-translate-key="settings_language">اللغة</h3>
+                     <div class="choice-group" id="language-choice">
+                        <label>
+                            <input type="radio" name="language" value="ar">
+                            <span class="choice-label"><span>🇸🇦</span><span>العربية</span></span>
+                        </label>
+                        <label>
+                            <input type="radio" name="language" value="en">
+                             <span class="choice-label"><span>🇺🇸</span><span>English</span></span>
+                        </label>
                     </div>
-                    <div id="security-settings-btn" class="setting-item">
-                        <div class="setting-icon">🔒</div>
-                        <span>الأمان والخصوصية</span>
-                    </div>
-                    <div id="logout-btn" class="setting-item" style="color: var(--danger);">
-                        <div class="setting-icon" style="color: var(--danger);">🚪</div>
-                        <span>تسجيل الخروج</span>
+                </div>
+
+                <!-- Data Management -->
+                <div class="settings-card">
+                    <h3 class="section-title" data-translate-key="settings_data_management">إدارة البيانات</h3>
+                    <div class="data-actions">
+                        <button id="export-data-btn" class="action-btn">
+                            <span data-translate-key="btn_export_data">تصدير البيانات</span>
+                        </button>
+                        <button id="import-data-btn" class="action-btn">
+                            <span data-translate-key="btn_import_data">استيراد البيانات</span>
+                        </button>
+                        <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                         <button id="reset-app-btn" class="action-btn btn-danger">
+                             <span data-translate-key="btn_reset_app">إعادة ضبط التطبيق</span>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -147,19 +187,19 @@
         <nav class="bottom-nav">
             <div class="bottom-nav-item active" data-target="dashboard" role="tab" aria-selected="true" aria-controls="dashboard">
                 <div class="bottom-nav-icon">🏠</div>
-                <span>الرئيسية</span>
+                <span data-translate-key="nav_home">الرئيسية</span>
             </div>
             <div class="bottom-nav-item" data-target="doors" role="tab" aria-selected="false" aria-controls="doors">
                 <div class="bottom-nav-icon">🚪</div>
-                <span>الأبواب</span>
+                <span data-translate-key="nav_doors">الأبواب</span>
             </div>
             <div class="bottom-nav-item" data-target="scanner" role="tab" aria-selected="false" aria-controls="scanner">
                 <div class="bottom-nav-icon">📷</div>
-                <span>مسح</span>
+                <span data-translate-key="nav_scan">مسح</span>
             </div>
-            <div class="bottom-nav-item" data-target="profile" role="tab" aria-selected="false" aria-controls="profile">
-                <div class="bottom-nav-icon">👤</div>
-                <span>الملف الشخصي</span>
+            <div class="bottom-nav-item" data-target="settings" role="tab" aria-selected="false" aria-controls="settings">
+                <div class="bottom-nav-icon">⚙️</div>
+                <span data-translate-key="nav_settings">الإعدادات</span>
             </div>
         </nav>
 
@@ -167,48 +207,48 @@
         <div id="add-door-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="add-door-title">
             <div class="modal-content">
                 <button class="modal-close" id="add-door-modal-close" aria-label="Close">&times;</button>
-                <h2 id="add-door-title">إضافة باب جديد</h2>
+                <h2 id="add-door-title" data-translate-key="modal_add_door_title">إضافة باب جديد</h2>
                 <form id="add-door-form">
                     <div class="form-group">
-                        <label for="door-name" class="form-label">اسم الباب</label>
+                        <label for="door-name" class="form-label" data-translate-key="form_label_door_name">اسم الباب</label>
                         <input type="text" id="door-name" class="form-input" required>
                     </div>
                     <div class="form-group">
-                        <label for="door-location" class="form-label">الموقع</label>
+                        <label for="door-location" class="form-label" data-translate-key="form_label_location">الموقع</label>
                         <input type="text" id="door-location" class="form-input" required>
                     </div>
                     <div class="form-group">
-                        <label for="add-door-type" class="form-label">نوع الباب</label>
+                        <label for="add-door-type" class="form-label" data-translate-key="form_label_door_type">نوع الباب</label>
                         <select id="add-door-type" class="form-input" required>
-                            <option value="فردي" selected>فردي (مدار من قبل مسؤول واحد)</option>
-                            <option value="مجمع">مجمع (مدار من قبل عدة مستخدمين)</option>
+                            <option value="فردي" selected data-translate-key="door_type_individual">فردي (مدار من قبل مسؤول واحد)</option>
+                            <option value="مجمع" data-translate-key="door_type_community">مجمع (مدار من قبل عدة مستخدمين)</option>
                         </select>
                     </div>
                     <div class="form-group" id="add-door-managers-container" style="display: none;">
-                        <label class="form-label">مديرو الباب</label>
+                        <label class="form-label" data-translate-key="form_label_door_managers">مديرو الباب</label>
                         <div class="managers-list" id="add-door-managers-list">
                             <!-- Manager checkboxes will be injected here -->
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="add-door-access-level" class="form-label">مستوى الوصول</label>
+                        <label for="add-door-access-level" class="form-label" data-translate-key="form_label_access_level">مستوى الوصول</label>
                         <select id="add-door-access-level" class="form-input" required>
-                            <option value="عام">عام</option>
-                            <option value="مقيد">مقيد</option>
-                            <option value="للموظفين فقط">للموظفين فقط</option>
-                            <option value="إداري">إداري</option>
+                            <option value="عام" data-translate-key="access_level_public">عام</option>
+                            <option value="مقيد" data-translate-key="access_level_restricted">مقيد</option>
+                            <option value="للموظفين فقط" data-translate-key="access_level_staff">للموظفين فقط</option>
+                            <option value="إداري" data-translate-key="access_level_admin">إداري</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">الإحداثيات الجغرافية (اختياري)</label>
+                        <label class="form-label" data-translate-key="form_label_coords">الإحداثيات الجغرافية (اختياري)</label>
                         <div class="coords-group">
-                            <input type="number" step="any" id="add-door-lat" class="form-input" placeholder="خط العرض">
-                            <input type="number" step="any" id="add-door-lng" class="form-input" placeholder="خط الطول">
-                            <button type="button" id="add-door-get-location-btn" class="action-icon" aria-label="جلب الموقع الحالي">📍</button>
+                            <input type="number" step="any" id="add-door-lat" class="form-input" data-translate-key="placeholder_latitude" placeholder="خط العرض">
+                            <input type="number" step="any" id="add-door-lng" class="form-input" data-translate-key="placeholder_longitude" placeholder="خط الطول">
+                            <button type="button" id="add-door-get-location-btn" class="action-icon" data-translate-key="aria_get_location" aria-label="جلب الموقع الحالي">📍</button>
                         </div>
                     </div>
                     <button type="submit" class="action-btn" style="width: 100%; background: var(--primary); color: white;">
-                        <span>إضافة</span>
+                        <span data-translate-key="btn_add">إضافة</span>
                     </button>
                 </form>
             </div>
@@ -218,60 +258,60 @@
         <div id="edit-door-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-door-title">
             <div class="modal-content">
                 <button class="modal-close" id="edit-door-modal-close" aria-label="Close">&times;</button>
-                <h2 id="edit-door-title">تعديل الباب</h2>
+                <h2 id="edit-door-title" data-translate-key="modal_edit_door_title">تعديل الباب</h2>
                 <form id="edit-door-form">
                     <input type="hidden" id="edit-door-id">
                     <div class="form-group">
-                        <label for="edit-door-name" class="form-label">اسم الباب</label>
+                        <label for="edit-door-name" class="form-label" data-translate-key="form_label_door_name">اسم الباب</label>
                         <input type="text" id="edit-door-name" class="form-input" required>
                     </div>
                     <div class="form-group">
-                        <label for="edit-door-location" class="form-label">الموقع</label>
+                        <label for="edit-door-location" class="form-label" data-translate-key="form_label_location">الموقع</label>
                         <input type="text" id="edit-door-location" class="form-input" required>
                     </div>
                     <div class="form-group">
-                        <label for="edit-door-type" class="form-label">نوع الباب</label>
+                        <label for="edit-door-type" class="form-label" data-translate-key="form_label_door_type">نوع الباب</label>
                         <select id="edit-door-type" class="form-input" required>
-                            <option value="فردي">فردي (مدار من قبل مسؤول واحد)</option>
-                            <option value="مجمع">مجمع (مدار من قبل عدة مستخدمين)</option>
+                            <option value="فردي" data-translate-key="door_type_individual">فردي (مدار من قبل مسؤول واحد)</option>
+                            <option value="مجمع" data-translate-key="door_type_community">مجمع (مدار من قبل عدة مستخدمين)</option>
                         </select>
                     </div>
                     <div class="form-group" id="edit-door-managers-container" style="display: none;">
-                        <label class="form-label">مديرو الباب</label>
+                        <label class="form-label" data-translate-key="form_label_door_managers">مديرو الباب</label>
                         <div class="managers-list" id="edit-door-managers-list">
                             <!-- Manager checkboxes will be injected here -->
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="edit-door-status" class="form-label">حالة الباب</label>
+                        <label for="edit-door-status" class="form-label" data-translate-key="form_label_door_status">حالة الباب</label>
                         <select id="edit-door-status" class="form-input" required>
-                            <option value="مغلق وآمن">مغلق وآمن</option>
-                            <option value="مفتوح">مفتوح</option>
+                            <option value="مغلق وآمن" data-translate-key="door_status_closed">مغلق وآمن</option>
+                            <option value="مفتوح" data-translate-key="door_status_open">مفتوح</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="edit-door-access-level" class="form-label">مستوى الوصول</label>
+                        <label for="edit-door-access-level" class="form-label" data-translate-key="form_label_access_level">مستوى الوصول</label>
                         <select id="edit-door-access-level" class="form-input" required>
-                            <option value="عام">عام</option>
-                            <option value="مقيد">مقيد</option>
-                            <option value="للموظفين فقط">للموظفين فقط</option>
-                            <option value="إداري">إداري</option>
+                            <option value="عام" data-translate-key="access_level_public">عام</option>
+                            <option value="مقيد" data-translate-key="access_level_restricted">مقيد</option>
+                            <option value="للموظفين فقط" data-translate-key="access_level_staff">للموظفين فقط</option>
+                            <option value="إداري" data-translate-key="access_level_admin">إداري</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">الإحداثيات الجغرافية (اختياري)</label>
+                        <label class="form-label" data-translate-key="form_label_coords">الإحداثيات الجغرافية (اختياري)</label>
                         <div class="coords-group">
-                            <input type="number" step="any" id="edit-door-lat" class="form-input" placeholder="خط العرض">
-                            <input type="number" step="any" id="edit-door-lng" class="form-input" placeholder="خط الطول">
-                            <button type="button" id="edit-door-get-location-btn" class="action-icon" aria-label="جلب الموقع الحالي">📍</button>
+                            <input type="number" step="any" id="edit-door-lat" class="form-input" data-translate-key="placeholder_latitude" placeholder="خط العرض">
+                            <input type="number" step="any" id="edit-door-lng" class="form-input" data-translate-key="placeholder_longitude" placeholder="خط الطول">
+                            <button type="button" id="edit-door-get-location-btn" class="action-icon" data-translate-key="aria_get_location" aria-label="جلب الموقع الحالي">📍</button>
                         </div>
                     </div>
                     <div class="form-actions">
                          <button type="submit" class="action-btn" style="background: var(--primary); color: white;">
-                            <span>حفظ التغييرات</span>
+                            <span data-translate-key="btn_save_changes">حفظ التغييرات</span>
                         </button>
                         <button type="button" id="delete-door-btn" class="action-btn btn-danger">
-                            <span>حذف الباب</span>
+                            <span data-translate-key="btn_delete_door">حذف الباب</span>
                         </button>
                     </div>
                 </form>
@@ -284,7 +324,20 @@
                 <button class="modal-close" id="qr-modal-close" aria-label="Close">&times;</button>
                 <h2 id="qr-modal-title">رمز QR</h2>
                 <div class="qr-code" id="qr-code-container"></div>
-                <p>شارك هذا الرمز للوصول المؤقت.</p>
+                <p id="qr-modal-text" data-translate-key="qr_modal_subtitle">شارك هذا الرمز للوصول.</p>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+            <div class="modal-content">
+                <button class="modal-close" id="confirm-modal-close" aria-label="Close">&times;</button>
+                <h2 id="confirm-modal-title"></h2>
+                <p id="confirm-modal-text" style="margin: 20px 0;"></p>
+                <div class="form-actions">
+                    <button id="confirm-modal-cancel-btn" class="action-btn" style="background: var(--gray); color: white; border-color: var(--gray);" data-translate-key="btn_cancel">إلغاء</button>
+                    <button id="confirm-modal-confirm-btn" class="action-btn btn-danger" data-translate-key="btn_confirm">تأكيد</button>
+                </div>
             </div>
         </div>
 
@@ -292,7 +345,6 @@
         <div id="call-screen" class="call-screen">
             <!-- Call UI will be injected here by JavaScript -->
         </div>
-
 
         <!-- Notification -->
         <div id="notification" class="notification" role="alert"></div>
